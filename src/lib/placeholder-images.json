@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "restaurant-1",
+      "description": "A bustling modern Thai restaurant",
+      "imageUrl": "https://images.unsplash.com/photo-1665917152889-b170c7b8b5fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGhhaSUyMHJlc3RhdXJhbnR8ZW58MHx8fHwxNzY5NzA2OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thai restaurant"
+    },
+    {
+      "id": "restaurant-2",
+      "description": "A cozy Italian pizzeria with a brick oven",
+      "imageUrl": "https://images.unsplash.com/photo-1675849606751-1c69f9b2d18e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpdGFsaWFuJTIwcGl6emVyaWF8ZW58MHx8fHwxNzY5NzU4ODA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "italian pizzeria"
+    },
+    {
+      "id": "restaurant-3",
+      "description": "A vibrant Japanese sushi bar",
+      "imageUrl": "https://images.unsplash.com/photo-1455279032140-49a4bf46f343?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdXNoaSUyMGJhcnxlbnwwfHx8fDE3Njk3MDQ4MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi bar"
+    },
+    {
+      "id": "restaurant-4",
+      "description": "A classic American diner with neon lights",
+      "imageUrl": "https://images.unsplash.com/photo-1712669079274-57e5de8aca9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbWVyaWNhbiUyMGRpbmVyfGVufDB8fHx8MTc2OTc0NDA4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "american diner"
+    },
+    {
+      "id": "food-pad-thai",
+      "description": "A delicious plate of Pad Thai",
+      "imageUrl": "https://images.unsplash.com/photo-1725210271586-55f97663519a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYWQlMjB0aGFpfGVufDB8fHx8MTc2OTcwNjkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pad thai"
+    },
+    {
+      "id": "food-green-curry",
+      "description": "A bowl of spicy Thai green curry",
+      "imageUrl": "https://images.unsplash.com/photo-1757715377671-01c20cfa1880?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxncmVlbiUyMGN1cnJ5fGVufDB8fHx8MTc2OTY4OTc1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green curry"
+    },
+    {
+      "id": "food-pizza",
+      "description": "A slice of pepperoni pizza",
+      "imageUrl": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXBwZXJvbmklMjBwaXp6YXxlbnwwfHx8fDE3Njk3MTI4NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pepperoni pizza"
+    },
+    {
+      "id": "food-pasta",
+      "description": "A plate of spaghetti bolognese",
+      "imageUrl": "https://images.unsplash.com/photo-1589227365533-cee630bd59bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcGFnaGV0dGklMjBib2xvZ25lc2V8ZW58MHx8fHwxNzY5NjY4MDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spaghetti bolognese"
+    },
+    {
+      "id": "food-sushi",
+      "description": "A set of assorted sushi rolls",
+      "imageUrl": "https://images.unsplash.com/photo-1732772879044-4c49a82499e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdXNoaSUyMHNldHxlbnwwfHx8fDE3Njk2ODM1Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi set"
+    },
+    {
+      "id": "food-ramen",
+      "description": "A steaming bowl of tonkotsu ramen",
+      "imageUrl": "https://images.unsplash.com/photo-1659166847764-f0d39d56479e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0b25rb3RzdSUyMHJhbWVufGVufDB8fHx8MTc2OTcwNDc5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tonkotsu ramen"
+    },
+    {
+      "id": "food-burger",
+      "description": "A juicy cheeseburger with fries",
+      "imageUrl": "https://images.unsplash.com/photo-1586540480250-e3a0717298b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGVlc2VidXJnZXIlMjBmcmllc3xlbnwwfHx8fDE3Njk2ODM1Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheeseburger fries"
+    },
+    {
+      "id": "food-pancakes",
+      "description": "A stack of fluffy pancakes with syrup",
+      "imageUrl": "https://images.unsplash.com/photo-1554521948-6891dbc1cde7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwYW5jYWtlcyUyMHN5cnVwfGVufDB8fHx8MTc2OTY2NjQ3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pancakes syrup"
+    },
+    {
+      "id": "promo-1",
+      "description": "A discount on a combo meal",
+      "imageUrl": "https://images.unsplash.com/photo-1707635569223-c759b3b0501b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9vZCUyMGRlYWx8ZW58MHx8fHwxNzY5NzgzODM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food deal"
+    },
+    {
+      "id": "promo-2",
+      "description": "Free delivery promotion banner",
+      "imageUrl": "https://images.unsplash.com/photo-1759301248268-b4ada0a5f964?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkZWxpdmVyeSUyMHNjb290ZXJ8ZW58MHx8fHwxNzY5NzQ0OTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "delivery scooter"
+    },
+    {
+      "id": "promo-3",
+      "description": "Buy one get one free offer",
+      "imageUrl": "https://images.unsplash.com/photo-1639390048256-5aac4682ecff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0d28lMjBtZWFsc3xlbnwwfHx8fDE3Njk3ODM4Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "two meals"
+    }
+  ]
 }
