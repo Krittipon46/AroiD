@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import {
   Home,
   Users,
-  LayoutDashboard,
   ShoppingBag,
   Menu,
   Building,
@@ -14,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '/admin', label: 'ภาพรวม', icon: LayoutDashboard },
   { href: '/admin/users', label: 'จัดการผู้ใช้', icon: Users },
   { href: '/admin/orders', label: 'รายการสั่งซื้อ', icon: ShoppingBag },
   { href: '/admin/menu', label: 'จัดการเมนู', icon: Menu },
