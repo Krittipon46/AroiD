@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingBasket, User, LayoutDashboard, Home, Shield } from 'lucide-react';
+import { ShoppingBasket, User, Home, Shield } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,6 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   const isHome = pathname === '/';
-  const isDashboard = pathname.startsWith('/dashboard');
   const isAdmin = pathname.startsWith('/admin');
 
   return (
@@ -27,12 +26,6 @@ export function SiteHeader() {
             <Button variant={isHome ? "secondary" : "ghost"} size="sm">
               <Home className="mr-2 h-4 w-4" />
               หน้าแรก
-            </Button>
-          </Link>
-           <Link href="/dashboard" passHref>
-            <Button variant={isDashboard ? "secondary" : "ghost"} size="sm">
-              <LayoutDashboard className="mr-2 h-4 w-4" />
-              แดชบอร์ดร้านอาหาร
             </Button>
           </Link>
           <Link href="/admin" passHref>
