@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingBasket, User, Home, Shield } from 'lucide-react';
+import { ShoppingBasket, Home, Shield } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
@@ -34,9 +34,6 @@ export function SiteHeader() {
               แอดมิน
             </Button>
           </Link>
-          <Button variant="ghost" size="icon" aria-label="โปรไฟล์ผู้ใช้">
-            <User />
-          </Button>
           <Link href="/cart" passHref>
             <Button
               variant={pathname === '/cart' ? 'secondary' : 'ghost'}
