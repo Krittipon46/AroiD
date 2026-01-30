@@ -17,10 +17,10 @@ import { cn } from '@/lib/utils';
 import { Home, List, ShoppingBag, Sparkles } from 'lucide-react';
 
 const navItems = [
-  { href: '/dashboard', label: 'Overview', icon: Home },
-  { href: '/dashboard/menu', label: 'Menu', icon: List },
-  { href: '/dashboard/orders', label: 'Orders', icon: ShoppingBag },
-  { href: '/dashboard/promotions', label: 'Promotions', icon: Sparkles },
+  { href: '/dashboard', label: 'ภาพรวม', icon: Home },
+  { href: '/dashboard/menu', label: 'เมนู', icon: List },
+  { href: '/dashboard/orders', label: 'คำสั่งซื้อ', icon: ShoppingBag },
+  { href: '/dashboard/promotions', label: 'โปรโมชั่น', icon: Sparkles },
 ];
 
 export default function DashboardLayout({

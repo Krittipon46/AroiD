@@ -6,18 +6,18 @@ import { CheckCircle2, CircleDashed, CookingPot, Bike, PartyPopper } from 'lucid
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
-type Status = 'Order Placed' | 'Preparing' | 'Out for Delivery' | 'Delivered';
+type Status = 'สั่งซื้อแล้ว' | 'กำลังเตรียมอาหาร' | 'กำลังจัดส่ง' | 'จัดส่งสำเร็จ';
 
 const statuses: { name: Status; icon: React.ElementType }[] = [
-  { name: 'Order Placed', icon: CheckCircle2 },
-  { name: 'Preparing', icon: CookingPot },
-  { name: 'Out for Delivery', icon: Bike },
-  { name: 'Delivered', icon: PartyPopper },
+  { name: 'สั่งซื้อแล้ว', icon: CheckCircle2 },
+  { name: 'กำลังเตรียมอาหาร', icon: CookingPot },
+  { name: 'กำลังจัดส่ง', icon: Bike },
+  { name: 'จัดส่งสำเร็จ', icon: PartyPopper },
 ];
 
 export default function OrderTrackingPage() {
   const params = useParams<{ orderId: string }>();
-  const [currentStatus, setCurrentStatus] = useState<Status>('Order Placed');
+  const [currentStatus, setCurrentStatus] = useState<Status>('สั่งซื้อแล้ว');
   const [currentStatusIndex, setCurrentStatusIndex] = useState(0);
 
   useEffect(() => {
@@ -41,12 +41,12 @@ export default function OrderTrackingPage() {
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
-      <h1 className="font-headline text-3xl font-bold md:text-4xl">Track Your Order</h1>
-      <p className="mt-2 text-muted-foreground">Order ID: #{params.orderId}</p>
+      <h1 className="font-headline text-3xl font-bold md:text-4xl">ติดตามคำสั่งซื้อของคุณ</h1>
+      <p className="mt-2 text-muted-foreground">รหัสคำสั่งซื้อ: #{params.orderId}</p>
 
       <Card className="mt-8">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl">Order Status: {currentStatus}</CardTitle>
+          <CardTitle className="font-headline text-2xl">สถานะคำสั่งซื้อ: {currentStatus}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="relative flex w-full items-center">
@@ -79,11 +79,11 @@ export default function OrderTrackingPage() {
               })}
             </div>
           </div>
-           {currentStatus === 'Delivered' && (
+           {currentStatus === 'จัดส่งสำเร็จ' && (
              <div className="mt-8 rounded-lg border border-green-500 bg-green-50 p-4 text-center text-green-800">
                 <PartyPopper className="mx-auto h-12 w-12 text-green-600" />
-                <h3 className="mt-4 font-headline text-xl font-semibold">Enjoy your meal!</h3>
-                <p>Thank you for ordering with อร่อยดี.</p>
+                <h3 className="mt-4 font-headline text-xl font-semibold">ขอให้เจริญอาหาร!</h3>
+                <p>ขอบคุณที่สั่งอาหารกับ อร่อยดี</p>
              </div>
            )}
         </CardContent>

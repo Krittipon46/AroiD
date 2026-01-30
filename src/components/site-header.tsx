@@ -24,17 +24,17 @@ export function SiteHeader() {
            <Link href="/dashboard" passHref>
             <Button variant={isDashboard ? "secondary" : "ghost"} size="sm">
               <LayoutDashboard className="mr-2 h-4 w-4" />
-              Restaurant Dashboard
+              แดชบอร์ดร้านอาหาร
             </Button>
           </Link>
-          <Button variant="ghost" size="icon" aria-label="User profile">
+          <Button variant="ghost" size="icon" aria-label="โปรไฟล์ผู้ใช้">
             <User />
           </Button>
           <Link href="/cart" passHref>
             <Button
               variant={pathname === '/cart' ? 'secondary' : 'ghost'}
               size="icon"
-              aria-label="Shopping cart"
+              aria-label="ตะกร้าสินค้า"
               className="relative"
             >
               <ShoppingBasket />

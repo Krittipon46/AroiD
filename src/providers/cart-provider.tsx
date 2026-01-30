@@ -45,7 +45,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     });
 
     toast({
-      title: "Added to cart",
+      title: "เพิ่มลงตะกร้าแล้ว",
       description: `${quantity} x ${item.name}`,
     })
   };
@@ -53,8 +53,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const removeFromCart = (itemId: string) => {
     setCartItems(prevItems => prevItems.filter(item => item.menuItem.id !== itemId));
     toast({
-      title: "Item removed",
-      description: "The item has been removed from your cart.",
+      title: "ลบรายการแล้ว",
+      description: "รายการถูกลบออกจากตะกร้าของคุณแล้ว",
       variant: 'destructive'
     })
   };

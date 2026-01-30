@@ -24,11 +24,11 @@ import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'Name is too short'),
-  address: z.string().min(10, 'Please enter a valid address'),
-  phone: z.string().regex(/^\+?[0-9\s-]{10,}$/, 'Please enter a valid phone number'),
+  name: z.string().min(2, 'ชื่อสั้นเกินไป'),
+  address: z.string().min(10, 'กรุณาใส่ที่อยู่ที่ถูกต้อง'),
+  phone: z.string().regex(/^\+?[0-9\s-]{10,}$/, 'กรุณาใส่หมายเลขโทรศัพท์ที่ถูกต้อง'),
   paymentMethod: z.enum(['card', 'bank', 'wallet'], {
-    required_error: 'You need to select a payment method.',
+    required_error: 'คุณต้องเลือกช่องทางการชำระเงิน',
   }),
 });
 
@@ -56,8 +56,8 @@ export default function CheckoutPage() {
         const orderId = Math.random().toString(36).substr(2, 9);
         clearCart();
         toast({
-            title: "Order Placed!",
-            description: "Your delicious food is on its way.",
+            title: "สั่งซื้อสำเร็จ!",
+            description: "อาหารอร่อยๆ ของคุณกำลังเดินทางไปส่ง",
             variant: "default",
             duration: 5000,
         });
@@ -67,14 +67,14 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
-      <h1 className="font-headline text-3xl font-bold md:text-4xl">Checkout</h1>
+      <h1 className="font-headline text-3xl font-bold md:text-4xl">ชำระเงิน</h1>
       
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="mt-8 space-y-8">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3 font-headline text-2xl">
-                <Truck className="h-6 w-6 text-primary" /> Delivery Details
+                <Truck className="h-6 w-6 text-primary" /> รายละเอียดการจัดส่ง
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -83,9 +83,9 @@ export default function CheckoutPage() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>ชื่อ-นามสกุล</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder="สมชาย ใจดี" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -96,9 +96,9 @@ export default function CheckoutPage() {
                 name="address"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Delivery Address</FormLabel>
+                    <FormLabel>ที่อยู่จัดส่ง</FormLabel>
                     <FormControl>
-                      <Input placeholder="123 Main St, Anytown" {...field} />
+                      <Input placeholder="123 ถ.สุขุมวิท, กรุงเทพฯ" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -109,9 +109,9 @@ export default function CheckoutPage() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone Number</FormLabel>
+                    <FormLabel>เบอร์โทรศัพท์</FormLabel>
                     <FormControl>
-                      <Input placeholder="+1 234 567 890" {...field} />
+                      <Input placeholder="081 234 5678" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -123,7 +123,7 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3 font-headline text-2xl">
-                <CreditCard className="h-6 w-6 text-primary" /> Payment Method
+                <CreditCard className="h-6 w-6 text-primary" /> ช่องทางการชำระเงิน
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -138,9 +138,9 @@ export default function CheckoutPage() {
                         defaultValue={field.value}
                         className="flex flex-col space-y-1"
                       >
-                        <PaymentOption value="card" label="Credit/Debit Card" icon={CreditCard} />
-                        <PaymentOption value="bank" label="Bank Transfer" icon={Landmark} />
-                        <PaymentOption value="wallet" label="E-Wallet" icon={Wallet} />
+                        <PaymentOption value="card" label="บัตรเครดิต/เดบิต" icon={CreditCard} />
+                        <PaymentOption value="bank" label="โอนเงินผ่านธนาคาร" icon={Landmark} />
+                        <PaymentOption value="wallet" label="อีวอลเล็ท" icon={Wallet} />
                       </RadioGroup>
                     </FormControl>
                     <FormMessage />
@@ -154,9 +154,9 @@ export default function CheckoutPage() {
              {isProcessing ? (
               <>
                 <Circle className="mr-2 h-5 w-5 animate-spin" />
-                Processing...
+                กำลังดำเนินการ...
               </>
-            ) : "Place Order"}
+            ) : "สั่งซื้อ"}
           </Button>
         </form>
       </Form>

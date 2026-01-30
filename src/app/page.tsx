@@ -43,25 +43,24 @@ function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
         <h1 className="font-headline text-5xl font-bold leading-tight drop-shadow-lg md:text-7xl">
-          Discover Deliciousness
+          ค้นพบความอร่อย
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-gray-200 drop-shadow-sm md:text-xl">
-          Order from your favorite local restaurants and get it delivered to
-          your door.
+          สั่งอาหารจากร้านโปรดของคุณและส่งตรงถึงบ้าน
         </p>
         <div className="mt-8 w-full max-w-lg px-4">
           <form className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search for restaurants or cuisines..."
+              placeholder="ค้นหาร้านอาหารหรือประเภทอาหาร..."
               className="h-14 w-full rounded-full bg-white/90 pl-12 pr-4 text-lg text-foreground shadow-lg backdrop-blur-sm focus:bg-white"
             />
             <Button
               type="submit"
               className="absolute right-2 top-1/2 h-11 -translate-y-1/2 rounded-full px-6"
             >
-              Search
+              ค้นหา
             </Button>
           </form>
         </div>
@@ -76,7 +75,7 @@ function PromotionsSection() {
       <div className="flex items-center gap-3">
         <Tag className="text-primary" size={28} />
         <h2 className="font-headline text-3xl font-bold md:text-4xl">
-          Today's Promotions
+          โปรโมชั่นวันนี้
         </h2>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -113,7 +112,7 @@ function RestaurantsSection() {
       <div className="flex items-center gap-3">
         <UtensilsCrossed className="text-primary" size={28} />
         <h2 className="font-headline text-3xl font-bold md:text-4xl">
-          All Restaurants
+          ร้านอาหารทั้งหมด
         </h2>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">

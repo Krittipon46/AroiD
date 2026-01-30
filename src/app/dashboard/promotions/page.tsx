@@ -29,9 +29,9 @@ export default function PromotionsPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-headline text-3xl font-bold">AI Promotion Generator</h1>
+          <h1 className="font-headline text-3xl font-bold">เครื่องมือสร้างโปรโมชั่นด้วย AI</h1>
           <p className="text-muted-foreground">
-            Get AI-powered ideas for your next successful promotion.
+            รับแนวคิดที่ขับเคลื่อนด้วย AI สำหรับโปรโมชั่นที่ประสบความสำเร็จครั้งต่อไปของคุณ
           </p>
         </div>
         <Button onClick={handleGenerate} disabled={isLoading}>
@@ -40,7 +40,7 @@ export default function PromotionsPage() {
           ) : (
             <Sparkles className="mr-2 h-4 w-4" />
           )}
-          Generate Ideas
+          สร้างแนวคิด
         </Button>
       </div>
 
@@ -48,7 +48,7 @@ export default function PromotionsPage() {
         {isLoading && (
           <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 text-center">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
-            <p className="mt-4 text-muted-foreground">Our AI is brainstorming... please wait.</p>
+            <p className="mt-4 text-muted-foreground">AI ของเรากำลังระดมสมอง... กรุณารอสักครู่</p>
           </div>
         )}
 
@@ -57,7 +57,7 @@ export default function PromotionsPage() {
                 <CardHeader className="flex-row items-center gap-4 space-y-0">
                     <AlertTriangle className="h-8 w-8 text-destructive" />
                     <div>
-                        <CardTitle className="text-destructive">An Error Occurred</CardTitle>
+                        <CardTitle className="text-destructive">เกิดข้อผิดพลาด</CardTitle>
                         <CardDescription className="text-destructive/80">{error}</CardDescription>
                     </div>
                 </CardHeader>
@@ -67,8 +67,8 @@ export default function PromotionsPage() {
         {!isLoading && !error && suggestions.length === 0 && (
           <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/30 p-12 text-center">
             <Lightbulb className="h-16 w-16 text-muted-foreground/50" />
-            <h2 className="mt-6 font-headline text-2xl font-semibold">Ready for some inspiration?</h2>
-            <p className="mt-2 text-muted-foreground">Click the "Generate Ideas" button to get started.</p>
+            <h2 className="mt-6 font-headline text-2xl font-semibold">พร้อมสำหรับแรงบันดาลใจหรือยัง?</h2>
+            <p className="mt-2 text-muted-foreground">คลิกปุ่ม "สร้างแนวคิด" เพื่อเริ่มต้น</p>
           </div>
         )}
 
@@ -88,12 +88,12 @@ export default function PromotionsPage() {
                     </div>
                 </CardHeader>
                 <CardContent className="flex-1 space-y-2 text-sm">
-                  <p><span className="font-semibold">Restaurant:</span> {suggestion.details.restaurant}</p>
-                  <p><span className="font-semibold">Dish:</span> {suggestion.details.dish}</p>
-                  <p><span className="font-semibold">Promotion:</span> {suggestion.details.promotionType}</p>
+                  <p><span className="font-semibold">ร้านอาหาร:</span> {suggestion.details.restaurant}</p>
+                  <p><span className="font-semibold">เมนู:</span> {suggestion.details.dish}</p>
+                  <p><span className="font-semibold">โปรโมชั่น:</span> {suggestion.details.promotionType}</p>
                 </CardContent>
                 <CardFooter>
-                    <Button variant="secondary" className="w-full">Implement This Idea</Button>
+                    <Button variant="secondary" className="w-full">ใช้แนวคิดนี้</Button>
                 </CardFooter>
               </Card>
             ))}

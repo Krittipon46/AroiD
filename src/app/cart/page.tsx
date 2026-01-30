@@ -21,16 +21,16 @@ export default function CartPage() {
     <div className="container mx-auto max-w-4xl px-4 py-8">
       <div className="flex items-center gap-4">
         <ShoppingCart className="h-8 w-8 text-primary" />
-        <h1 className="font-headline text-3xl font-bold md:text-4xl">Your Cart</h1>
+        <h1 className="font-headline text-3xl font-bold md:text-4xl">ตะกร้าของคุณ</h1>
       </div>
 
       {cartItems.length === 0 ? (
         <div className="mt-8 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/30 p-12 text-center">
           <ShoppingCart className="h-16 w-16 text-muted-foreground/50" />
-          <h2 className="mt-6 font-headline text-2xl font-semibold">Your cart is empty</h2>
-          <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
+          <h2 className="mt-6 font-headline text-2xl font-semibold">ตะกร้าของคุณว่างเปล่า</h2>
+          <p className="mt-2 text-muted-foreground">ดูเหมือนว่าคุณยังไม่ได้เพิ่มอะไรลงในตะกร้า</p>
           <Button asChild className="mt-6">
-            <Link href="/">Start Ordering</Link>
+            <Link href="/">เริ่มสั่งอาหาร</Link>
           </Button>
         </div>
       ) : (
@@ -79,27 +79,27 @@ export default function CartPage() {
           <div className="lg:col-span-1">
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline text-2xl">Order Summary</CardTitle>
+                <CardTitle className="font-headline text-2xl">สรุปรายการสั่งซื้อ</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between">
-                  <span>Subtotal ({getItemCount()} items)</span>
+                  <span>ยอดรวม ({getItemCount()} รายการ)</span>
                   <span>{formatCurrency(subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Delivery Fee</span>
+                  <span>ค่าจัดส่ง</span>
                   <span>{formatCurrency(deliveryFee)}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-lg font-bold">
-                  <span>Total</span>
+                  <span>ยอดรวมทั้งสิ้น</span>
                   <span>{formatCurrency(total)}</span>
                 </div>
               </CardContent>
               <CardFooter>
                 <Button asChild className="w-full">
                   <Link href="/checkout">
-                    Proceed to Checkout <ArrowRight className="ml-2 h-4 w-4" />
+                    ดำเนินการชำระเงิน <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </CardFooter>

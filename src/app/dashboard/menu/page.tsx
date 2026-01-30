@@ -30,14 +30,14 @@ export default function MenuManagementPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-headline text-3xl font-bold">Menu Management</h1>
+          <h1 className="font-headline text-3xl font-bold">จัดการเมนู</h1>
           <p className="text-muted-foreground">
-            Add, edit, or remove items from your menu.
+            เพิ่ม, แก้ไข, หรือลบรายการจากเมนูของคุณ
           </p>
         </div>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add Menu Item
+          เพิ่มรายการเมนู
         </Button>
       </div>
 
@@ -46,13 +46,13 @@ export default function MenuManagementPage() {
           <TableHeader>
             <TableRow>
               <TableHead className="hidden w-[100px] sm:table-cell">
-                <span className="sr-only">Image</span>
+                <span className="sr-only">รูปภาพ</span>
               </TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead className="hidden md:table-cell">Description</TableHead>
+              <TableHead>ชื่อ</TableHead>
+              <TableHead>ราคา</TableHead>
+              <TableHead className="hidden md:table-cell">รายละเอียด</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">การดำเนินการ</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -79,14 +79,14 @@ export default function MenuManagementPage() {
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">สลับเมนู</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
+                      <DropdownMenuLabel>การดำเนินการ</DropdownMenuLabel>
+                      <DropdownMenuItem>แก้ไข</DropdownMenuItem>
                       <DropdownMenuItem className="text-destructive">
-                        Delete
+                        ลบ
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

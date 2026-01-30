@@ -21,10 +21,10 @@ import {z} from 'genkit';
 const AIPromotionSuggestionsInputSchema = z.object({
   customerPreferences: z
     .string()
-    .describe('Description of customer preferences (e.g., dietary restrictions, preferred cuisines).'),
-  orderHistory: z.string().describe('Summary of the customer order history.'),
-  restaurantMenu: z.string().describe('Description of the restaurant menu.'),
-  currentPromotions: z.string().describe('Details of current promotions, if any.'),
+    .describe('คำอธิบายความชอบของลูกค้า (เช่น ข้อจำกัดด้านอาหาร, ประเภทอาหารที่ชอบ)'),
+  orderHistory: z.string().describe('สรุปประวัติการสั่งซื้อของลูกค้า'),
+  restaurantMenu: z.string().describe('คำอธิบายเมนูของร้านอาหาร'),
+  currentPromotions: z.string().describe('รายละเอียดโปรโมชั่นปัจจุบัน (ถ้ามี)'),
 });
 export type AIPromotionSuggestionsInput = z.infer<typeof AIPromotionSuggestionsInputSchema>;
 
@@ -32,7 +32,7 @@ export type AIPromotionSuggestionsInput = z.infer<typeof AIPromotionSuggestionsI
 const AIPromotionSuggestionsOutputSchema = z.object({
   suggestedPromotions: z
     .string()
-    .describe('AI-generated suggestions for targeted promotions, including combinations of restaurants, dishes, and promotions.'),
+    .describe('คำแนะนำโปรโมชั่นเป้าหมายที่สร้างโดย AI รวมถึงการผสมผสานระหว่างร้านอาหาร, เมนู, และโปรโมชั่น'),
 });
 export type AIPromotionSuggestionsOutput = z.infer<typeof AIPromotionSuggestionsOutputSchema>;
 
@@ -48,16 +48,16 @@ const promotionSuggestionsPrompt = ai.definePrompt({
   name: 'promotionSuggestionsPrompt',
   input: {schema: AIPromotionSuggestionsInputSchema},
   output: {schema: AIPromotionSuggestionsOutputSchema},
-  prompt: `You are an AI assistant helping restaurant owners create targeted promotions.
+  prompt: `คุณคือผู้ช่วย AI ที่ช่วยเจ้าของร้านอาหารสร้างโปรโมชั่นที่ตรงเป้าหมาย
 
-  Consider the following customer preferences, order history, restaurant menu, and current promotions to generate promotion suggestions.
+  พิจารณาความชอบของลูกค้า, ประวัติการสั่งซื้อ, เมนูร้านอาหาร, และโปรโมชั่นปัจจุบันต่อไปนี้เพื่อสร้างคำแนะนำโปรโมชั่น
 
-  Customer Preferences: {{{customerPreferences}}}
-  Order History: {{{orderHistory}}}
-  Restaurant Menu: {{{restaurantMenu}}}
-  Current Promotions: {{{currentPromotions}}}
+  ความชอบของลูกค้า: {{{customerPreferences}}}
+  ประวัติการสั่งซื้อ: {{{orderHistory}}}
+  เมนูร้านอาหาร: {{{restaurantMenu}}}
+  โปรโมชั่นปัจจุบัน: {{{currentPromotions}}}
 
-  Based on this information, suggest targeted promotions that would encourage users to increase the value and frequency of their orders. Suggest combinations of restaurants, dishes and promotions which could work well together.
+  จากข้อมูลนี้ โปรดแนะนำโปรโมชั่นที่ตรงเป้าหมายซึ่งจะกระตุ้นให้ผู้ใช้เพิ่มมูลค่าและความถี่ในการสั่งซื้อ แนะนำการผสมผสานระหว่างร้านอาหาร, อาหาร, และโปรโมชั่นที่น่าจะเข้ากันได้ดี
   `,
 });
 

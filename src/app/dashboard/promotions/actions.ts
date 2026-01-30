@@ -12,30 +12,30 @@ const mockSuggestPromotions = async (): Promise<PromotionSuggestion[]> => {
   // Return mock data that resembles an AI's output
   return [
     {
-      title: 'Pad Thai Power Lunch',
-      description: 'Boost weekday lunch sales by offering a discounted Pad Thai combo.',
+      title: 'ชุดอาหารกลางวันผัดไทยสุดคุ้ม',
+      description: 'เพิ่มยอดขายอาหารกลางวันในวันธรรมดาด้วยชุดผัดไทยราคาพิเศษ',
       details: {
-        restaurant: 'Baan Thai',
-        dish: 'Pad Thai',
-        promotionType: 'Combo Deal (Pad Thai + Thai Iced Tea for $15)',
+        restaurant: 'บ้านไทย',
+        dish: 'ผัดไทย',
+        promotionType: 'ชุดคอมโบ (ผัดไทย + ชาไทยเย็น ราคา 150 บาท)',
       },
     },
     {
-      title: 'Weekend Pizza Feast',
-      description: 'Encourage group orders on weekends with a multi-pizza discount.',
+      title: 'ปาร์ตี้พิซซ่าสุดสัปดาห์',
+      description: 'กระตุ้นการสั่งซื้อแบบกลุ่มในช่วงสุดสัปดาห์ด้วยส่วนลดพิซซ่าหลายถาด',
       details: {
-        restaurant: 'Mama Mia Pizzeria',
-        dish: 'Any Pizza',
-        promotionType: 'Buy 2 Pizzas, Get 3rd 50% Off',
+        restaurant: 'มาม่า มีอา พิซเซอเรีย',
+        dish: 'พิซซ่าทุกหน้า',
+        promotionType: 'ซื้อ 2 ถาด แถมถาดที่ 3 ลด 50%',
       },
     },
     {
-      title: 'Ramen & Roll Combo',
-      description: 'Increase average order value by pairing a popular main with a side.',
+      title: 'คอมโบราเมนและโรล',
+      description: 'เพิ่มมูลค่าการสั่งซื้อโดยเฉลี่ยด้วยการจับคู่เมนูหลักยอดนิยมกับเครื่องเคียง',
       details: {
-        restaurant: 'Sushi Ken',
-        dish: 'Tonkotsu Ramen',
-        promotionType: 'Add a California Roll for $5 with any Ramen order.',
+        restaurant: 'ซูชิเคน',
+        dish: 'ทงคตสึราเมน',
+        promotionType: 'เพิ่มแคลิฟอร์เนียโรลในราคา 50 บาท เมื่อสั่งราเมน',
       },
     },
   ];
@@ -48,6 +48,6 @@ export async function getPromotionSuggestions(): Promise<{ suggestions: Promotio
     return { suggestions, error: null };
   } catch (error) {
     console.error('Error getting promotion suggestions:', error);
-    return { suggestions: null, error: 'Failed to generate promotion ideas. Please try again.' };
+    return { suggestions: null, error: 'ไม่สามารถสร้างแนวคิดโปรโมชั่นได้ โปรดลองอีกครั้ง' };
   }
 }

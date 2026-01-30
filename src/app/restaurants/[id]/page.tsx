@@ -59,7 +59,7 @@ export default function RestaurantPage() {
         </div>
       </div>
 
-      <h2 className="font-headline text-3xl font-bold">Menu</h2>
+      <h2 className="font-headline text-3xl font-bold">เมนู</h2>
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {restaurant.menu.map((item) => (
           <Card key={item.id} className="group flex flex-col overflow-hidden">
@@ -83,7 +83,7 @@ export default function RestaurantPage() {
                 </span>
                 <Button onClick={() => handleAddToCart(item)} size="sm">
                   <Plus className="mr-2 h-4 w-4" />
-                  Add to Cart
+                  เพิ่มลงตะกร้า
                 </Button>
               </div>
             </CardContent>

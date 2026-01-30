@@ -16,44 +16,46 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
+import { formatCurrency } from '@/lib/utils';
 
 // Mock order data
 const orders = [
   {
     id: 'ORD001',
-    customer: 'John Doe',
+    customer: 'สมชาย ใจดี',
     date: new Date(),
-    status: 'Preparing',
-    total: 32.49,
+    status: 'กำลังเตรียม',
+    total: 1137.15,
   },
   {
     id: 'ORD002',
-    customer: 'Jane Smith',
+    customer: 'สมศรี มีสุข',
     date: new Date(new Date().getTime() - 15 * 60000),
-    status: 'Out for Delivery',
-    total: 15.99,
+    status: 'กำลังจัดส่ง',
+    total: 559.65,
   },
   {
     id: 'ORD003',
-    customer: 'Bob Johnson',
+    customer: 'บดินทร์ เดชะ',
     date: new Date(new Date().getTime() - 45 * 60000),
-    status: 'Delivered',
-    total: 55.0,
+    status: 'จัดส่งแล้ว',
+    total: 1925.0,
   },
   {
     id: 'ORD004',
-    customer: 'Alice Williams',
+    customer: 'อลิสา วิลเลียมส์',
     date: new Date(new Date().getTime() - 2 * 60000),
-    status: 'Order Placed',
-    total: 22.5,
+    status: 'สั่งซื้อแล้ว',
+    total: 787.5,
   },
 ];
 
 const getStatusVariant = (status: string) => {
     switch(status) {
-        case 'Delivered': return 'default';
-        case 'Preparing': return 'secondary';
-        case 'Out for Delivery': return 'outline';
+        case 'จัดส่งแล้ว': return 'default';
+        case 'กำลังเตรียม': return 'secondary';
+        case 'กำลังจัดส่ง': return 'outline';
+        case 'สั่งซื้อแล้ว': return 'destructive';
         default: return 'destructive';
     }
 }
@@ -62,20 +64,20 @@ const getStatusVariant = (status: string) => {
 export default function OrderManagementPage() {
   return (
     <div>
-      <h1 className="font-headline text-3xl font-bold">Order Management</h1>
-      <p className="text-muted-foreground">View and manage incoming orders.</p>
+      <h1 className="font-headline text-3xl font-bold">จัดการคำสั่งซื้อ</h1>
+      <p className="text-muted-foreground">ดูและจัดการคำสั่งซื้อที่เข้ามา</p>
 
       <div className="mt-6 rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Order ID</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Total</TableHead>
+              <TableHead>รหัสคำสั่งซื้อ</TableHead>
+              <TableHead>ลูกค้า</TableHead>
+              <TableHead>วันที่</TableHead>
+              <TableHead>สถานะ</TableHead>
+              <TableHead className="text-right">ยอดรวม</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">การดำเนินการ</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -85,28 +87,28 @@ export default function OrderManagementPage() {
                 <TableCell className="font-medium">{order.id}</TableCell>
                 <TableCell>{order.customer}</TableCell>
                 <TableCell>
-                  {order.date.toLocaleTimeString()}
+                  {order.date.toLocaleTimeString('th-TH')}
                 </TableCell>
                 <TableCell>
                   <Badge variant={getStatusVariant(order.status)}>{order.status}</Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                  ${order.total.toFixed(2)}
+                  {formatCurrency(order.total)}
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">สลับเมนู</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem>Update Status</DropdownMenuItem>
+                      <DropdownMenuLabel>การดำเนินการ</DropdownMenuLabel>
+                      <DropdownMenuItem>ดูรายละเอียด</DropdownMenuItem>
+                      <DropdownMenuItem>อัปเดตสถานะ</DropdownMenuItem>
                       <DropdownMenuItem className="text-destructive">
-                        Cancel Order
+                        ยกเลิกคำสั่งซื้อ
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
