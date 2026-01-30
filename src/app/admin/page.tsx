@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Users, BarChart3, Settings, Shield } from 'lucide-react';
+import { Users, BarChart3, Settings } from 'lucide-react';
 
 const adminNavItems = [
   { href: '/admin/users', label: 'จัดการผู้ใช้', icon: Users, description: 'ดูและจัดการบัญชีผู้ใช้ทั้งหมด' },
