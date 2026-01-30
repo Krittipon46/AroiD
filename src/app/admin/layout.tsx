@@ -2,15 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, BarChart3, Users, Settings, LayoutDashboard } from 'lucide-react';
+import { Home, Users, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/admin', label: 'ภาพรวม', icon: LayoutDashboard },
   { href: '/admin/users', label: 'จัดการผู้ใช้', icon: Users },
-  { href: '/admin/analytics', label: 'การวิเคราะห์', icon: BarChart3 },
-  { href: '/admin/settings', label: 'ตั้งค่า', icon: Settings },
 ];
 
 export default function AdminLayout({
