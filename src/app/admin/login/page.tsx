@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
         title: 'เข้าสู่ระบบสำเร็จ',
         description: 'ยินดีต้อนรับสู่หน้าผู้ดูแลระบบ',
       });
-      router.push('/admin');
+      router.replace('/admin');
     } else {
       setError('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
       toast({

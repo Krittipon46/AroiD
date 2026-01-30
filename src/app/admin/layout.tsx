@@ -20,7 +20,7 @@ export default function AdminLayout({
     // We can't check localStorage on the server, so we do it in useEffect.
     const loggedIn = localStorage.getItem('isAdminLoggedIn') === 'true';
     setIsAuth(loggedIn);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     // If auth check is complete and user is not authenticated, redirect to login.
@@ -33,7 +33,7 @@ export default function AdminLayout({
   const handleLogout = () => {
     localStorage.removeItem('isAdminLoggedIn');
     setIsAuth(false);
-    router.push('/admin/login');
+    router.replace('/admin/login');
   };
   
   // Don't apply this layout to the login page itself
