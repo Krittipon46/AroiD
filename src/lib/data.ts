@@ -1,4 +1,15 @@
 import type { Restaurant, Promotion } from './types';
+import { PlaceHolderImages } from './placeholder-images';
+
+const imageMap = new Map(PlaceHolderImages.map(img => [img.id, img]));
+
+const getImage = (id: string, fallbackSeed: string, fallbackHint: string) => {
+    const image = imageMap.get(id);
+    return {
+        imageUrl: image?.imageUrl ?? `https://picsum.photos/seed/${fallbackSeed}/600/400`,
+        imageHint: image?.imageHint ?? fallbackHint
+    };
+};
 
 const thaiMenu = [
   {
@@ -6,16 +17,14 @@ const thaiMenu = [
     name: 'Pad Thai',
     description: 'Classic stir-fried rice noodles with shrimp, tofu, and peanuts.',
     price: 12.99,
-    imageUrl: 'https://picsum.photos/seed/food1/400/300',
-    imageHint: 'pad thai',
+    ...getImage('food-pad-thai', 'food1', 'pad thai'),
   },
   {
     id: 'thai-2',
     name: 'Green Curry',
     description: 'Spicy and aromatic green curry with chicken and Thai eggplant.',
     price: 14.5,
-    imageUrl: 'https://picsum.photos/seed/food2/400/300',
-    imageHint: 'green curry',
+    ...getImage('food-green-curry', 'food2', 'green curry'),
   },
 ];
 
@@ -25,16 +34,14 @@ const italianMenu = [
       name: 'Margherita Pizza',
       description: 'Classic pizza with fresh mozzarella, tomatoes, and basil.',
       price: 15.00,
-      imageUrl: 'https://picsum.photos/seed/food3/400/300',
-      imageHint: 'margherita pizza',
+      ...getImage('food-pizza', 'food3', 'margherita pizza'),
     },
     {
       id: 'italian-2',
       name: 'Spaghetti Carbonara',
       description: 'Pasta with eggs, cheese, pancetta, and black pepper.',
       price: 16.50,
-      imageUrl: 'https://picsum.photos/seed/food4/400/300',
-      imageHint: 'spaghetti carbonara',
+      ...getImage('food-pasta', 'food4', 'spaghetti carbonara'),
     },
 ]
 
@@ -44,16 +51,14 @@ const sushiMenu = [
         name: 'California Roll',
         description: 'Avocado, crab, cucumber, and tobiko.',
         price: 8.00,
-        imageUrl: 'https://picsum.photos/seed/food5/400/300',
-        imageHint: 'california roll',
+        ...getImage('food-sushi', 'food5', 'california roll'),
     },
     {
         id: 'sushi-2',
         name: 'Tonkotsu Ramen',
         description: 'Rich pork broth ramen with chashu pork and soft-boiled egg.',
         price: 15.50,
-        imageUrl: 'https://picsum.photos/seed/food6/400/300',
-        imageHint: 'tonkotsu ramen',
+        ...getImage('food-ramen', 'food6', 'tonkotsu ramen'),
     }
 ]
 
@@ -63,16 +68,14 @@ const americanMenu = [
         name: 'Classic Cheeseburger',
         description: 'Juicy beef patty with cheddar cheese, lettuce, and tomato.',
         price: 11.99,
-        imageUrl: 'https://picsum.photos/seed/food7/400/300',
-        imageHint: 'cheeseburger',
+        ...getImage('food-burger', 'food7', 'cheeseburger'),
     },
     {
         id: 'american-2',
         name: 'Buttermilk Pancakes',
         description: 'Fluffy pancakes served with maple syrup and butter.',
         price: 9.50,
-        imageUrl: 'https://picsum.photos/seed/food8/400/300',
-        imageHint: 'pancakes stack',
+        ...getImage('food-pancakes', 'food8', 'pancakes stack'),
     }
 ]
 
@@ -83,8 +86,7 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Thai',
     rating: 4.8,
     promotions: ['10% Off', 'Free Delivery'],
-    imageUrl: 'https://picsum.photos/seed/res1/600/400',
-    imageHint: 'thai restaurant',
+    ...getImage('restaurant-1', 'res1', 'thai restaurant'),
     menu: thaiMenu,
   },
   {
@@ -93,8 +95,7 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Italian',
     rating: 4.6,
     promotions: ['Buy 1 Get 1 Pizza'],
-    imageUrl: 'https://picsum.photos/seed/res2/600/400',
-    imageHint: 'italian pizzeria',
+    ...getImage('restaurant-2', 'res2', 'italian pizzeria'),
     menu: italianMenu,
   },
   {
@@ -103,8 +104,7 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Japanese',
     rating: 4.9,
     promotions: [],
-    imageUrl: 'https://picsum.photos/seed/res3/600/400',
-    imageHint: 'sushi bar',
+    ...getImage('restaurant-3', 'res3', 'sushi bar'),
     menu: sushiMenu,
   },
   {
@@ -113,8 +113,7 @@ export const restaurants: Restaurant[] = [
     cuisine: 'American',
     rating: 4.4,
     promotions: ['Free Drink with Burger'],
-    imageUrl: 'https://picsum.photos/seed/res4/600/400',
-    imageHint: 'american diner',
+    ...getImage('restaurant-4', 'res4', 'american diner'),
     menu: americanMenu,
   },
 ];
@@ -124,22 +123,19 @@ export const promotions: Promotion[] = [
         id: 'promo-1',
         title: '20% Off Weekend Special',
         description: 'On all orders from Baan Thai',
-        imageUrl: 'https://picsum.photos/seed/promo1/600/400',
-        imageHint: 'food deal'
+        ...getImage('promo-1', 'promo1', 'food deal')
     },
     {
         id: 'promo-2',
         title: 'Free Delivery',
         description: 'On orders over $20',
-        imageUrl: 'https://picsum.photos/seed/promo2/600/400',
-        imageHint: 'delivery scooter'
+        ...getImage('promo-2', 'promo2', 'delivery scooter')
     },
     {
         id: 'promo-3',
         title: 'Pizza Party!',
         description: 'Buy one get one free at Mama Mia Pizzeria',
-        imageUrl: 'https://picsum.photos/seed/promo3/600/400',
-        imageHint: 'two pizzas'
+        ...getImage('promo-3', 'promo3', 'two pizzas')
     }
 ]
 

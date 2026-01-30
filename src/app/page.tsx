@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { StarRating } from '@/components/star-rating';
 import { Badge } from '@/components/ui/badge';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function HomePage() {
   return (
@@ -28,14 +29,15 @@ export default function HomePage() {
 }
 
 function HeroSection() {
+  const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-food');
   return (
     <section className="relative h-[60vh] w-full">
       <Image
-        src="https://picsum.photos/seed/hero-food/1800/1200"
+        src={heroImage?.imageUrl || 'https://picsum.photos/seed/hero-food/1800/1200'}
         alt="Delicious food spread"
         fill
         className="object-cover"
-        data-ai-hint="food variety"
+        data-ai-hint={heroImage?.imageHint || "food variety"}
         priority
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
