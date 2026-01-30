@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Table,
   TableBody,
@@ -16,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 const mockUsers = [
   { id: 'usr_1', name: 'สมชาย ใจดี', email: 'somchai@example.com', role: 'customer', signedUp: new Date('2023-01-15') },
@@ -25,6 +28,15 @@ const mockUsers = [
 ];
 
 export default function ManageUsersPage() {
+  const { toast } = useToast();
+
+  const handleAction = (action: string, userName: string) => {
+    toast({
+      title: 'ดำเนินการสำเร็จ',
+      description: `ดำเนินการ '${action}' กับผู้ใช้ "${userName}" เรียบร้อยแล้ว`,
+    });
+  };
+
   return (
     <div>
       <h1 className="font-headline text-3xl font-bold">จัดการผู้ใช้</h1>
@@ -66,9 +78,12 @@ export default function ManageUsersPage() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>การดำเนินการ</DropdownMenuLabel>
-                      <DropdownMenuItem>แก้ไขบทบาท</DropdownMenuItem>
-                      <DropdownMenuItem>ระงับบัญชี</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">
+                      <DropdownMenuItem onClick={() => handleAction('แก้ไขบทบาท', user.name)}>แก้ไขบทบาท</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleAction('ระงับบัญชี', user.name)}>ระงับบัญชี</DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="text-destructive"
+                        onClick={() => handleAction('ลบบัญชี', user.name)}
+                      >
                         ลบบัญชี
                       </DropdownMenuItem>
                     </DropdownMenuContent>
