@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
@@ -14,7 +14,8 @@ import { formatCurrency } from '@/lib/utils';
 import { useCart } from '@/hooks/use-cart';
 import { Badge } from '@/components/ui/badge';
 
-export default function RestaurantPage({ params }: { params: { id: string } }) {
+export default function RestaurantPage() {
+  const params = useParams<{ id: string }>();
   const restaurant = getRestaurantById(params.id);
   const { addToCart } = useCart();
 

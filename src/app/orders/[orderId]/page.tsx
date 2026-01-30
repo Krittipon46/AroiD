@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { CheckCircle2, CircleDashed, CookingPot, Bike, PartyPopper } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -14,7 +15,8 @@ const statuses: { name: Status; icon: React.ElementType }[] = [
   { name: 'Delivered', icon: PartyPopper },
 ];
 
-export default function OrderTrackingPage({ params }: { params: { orderId: string } }) {
+export default function OrderTrackingPage() {
+  const params = useParams<{ orderId: string }>();
   const [currentStatus, setCurrentStatus] = useState<Status>('Order Placed');
   const [currentStatusIndex, setCurrentStatusIndex] = useState(0);
 
