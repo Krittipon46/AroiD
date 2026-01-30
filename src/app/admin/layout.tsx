@@ -2,13 +2,23 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Users, LayoutDashboard } from 'lucide-react';
+import {
+  Home,
+  Users,
+  LayoutDashboard,
+  ShoppingBag,
+  Menu,
+  Building,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/admin', label: 'ภาพรวม', icon: LayoutDashboard },
   { href: '/admin/users', label: 'จัดการผู้ใช้', icon: Users },
+  { href: '/admin/orders', label: 'รายการสั่งซื้อ', icon: ShoppingBag },
+  { href: '/admin/menu', label: 'จัดการเมนู', icon: Menu },
+  { href: '/admin/restaurants', label: 'จัดการร้านอาหาร', icon: Building },
 ];
 
 export default function AdminLayout({
@@ -22,20 +32,21 @@ export default function AdminLayout({
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 w-full border-b bg-background">
         <div className="container flex h-16 items-center">
-          <nav className="mx-auto flex items-center space-x-6">
+          <nav className="mx-auto flex items-center space-x-4 md:space-x-6">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
                   'flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary',
-                  (pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href)))
+                  (pathname === item.href ||
+                    (item.href !== '/admin' && pathname.startsWith(item.href)))
                     ? 'text-primary'
                     : 'text-muted-foreground'
                 )}
               >
                 <item.icon className="h-5 w-5" />
-                <span>{item.label}</span>
+                <span className="hidden md:inline">{item.label}</span>
               </Link>
             ))}
           </nav>
@@ -48,9 +59,7 @@ export default function AdminLayout({
         </div>
       </header>
       <main className="flex-1">
-        <div className="container p-4 sm:p-6 lg:p-8">
-            {children}
-        </div>
+        <div className="container p-4 sm:p-6 lg:p-8">{children}</div>
       </main>
     </div>
   );
