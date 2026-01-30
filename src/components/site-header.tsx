@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingBasket, User, LayoutDashboard } from 'lucide-react';
+import { ShoppingBasket, User, LayoutDashboard, Home, Shield } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
@@ -14,17 +14,31 @@ export function SiteHeader() {
   const itemCount = getItemCount();
   const pathname = usePathname();
 
+  const isHome = pathname === '/';
   const isDashboard = pathname.startsWith('/dashboard');
+  const isAdmin = pathname.startsWith('/admin');
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <Logo />
         <nav className="ml-auto flex items-center space-x-2">
+           <Link href="/" passHref>
+            <Button variant={isHome ? "secondary" : "ghost"} size="sm">
+              <Home className="mr-2 h-4 w-4" />
+              หน้าแรก
+            </Button>
+          </Link>
            <Link href="/dashboard" passHref>
             <Button variant={isDashboard ? "secondary" : "ghost"} size="sm">
               <LayoutDashboard className="mr-2 h-4 w-4" />
               แดชบอร์ดร้านอาหาร
+            </Button>
+          </Link>
+          <Link href="/admin" passHref>
+            <Button variant={isAdmin ? "secondary" : "ghost"} size="sm">
+              <Shield className="mr-2 h-4 w-4" />
+              แอดมิน
             </Button>
           </Link>
           <Button variant="ghost" size="icon" aria-label="โปรไฟล์ผู้ใช้">
