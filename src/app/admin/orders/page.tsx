@@ -69,7 +69,7 @@ const getStatusVariant = (status: string) => {
     case 'กำลังจัดส่ง':
       return 'outline';
     case 'สั่งซื้อแล้ว':
-      return 'destructive';
+      return 'outline';
     case 'ยกเลิก':
       return 'destructive';
     default:

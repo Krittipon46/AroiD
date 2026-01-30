@@ -51,14 +51,21 @@ const orders = [
 ];
 
 const getStatusVariant = (status: string) => {
-    switch(status) {
-        case 'จัดส่งแล้ว': return 'default';
-        case 'กำลังเตรียม': return 'secondary';
-        case 'กำลังจัดส่ง': return 'outline';
-        case 'สั่งซื้อแล้ว': return 'destructive';
-        default: return 'destructive';
-    }
-}
+  switch (status) {
+    case 'จัดส่งแล้ว':
+      return 'default';
+    case 'กำลังเตรียม':
+      return 'secondary';
+    case 'กำลังจัดส่ง':
+      return 'outline';
+    case 'สั่งซื้อแล้ว':
+      return 'outline';
+    case 'ยกเลิก':
+      return 'destructive';
+    default:
+      return 'outline';
+  }
+};
 
 
 export default function OrderManagementPage() {
