@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -6,37 +5,50 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Users, BarChart3, Settings } from 'lucide-react';
+import { DollarSign, ShoppingBag, Users as UsersIcon } from 'lucide-react';
 
-const adminNavItems = [
-  { href: '/admin/users', label: 'จัดการผู้ใช้', icon: Users, description: 'ดูและจัดการบัญชีผู้ใช้ทั้งหมด' },
-  { href: '/admin/analytics', label: 'การวิเคราะห์', icon: BarChart3, description: 'ดูรายงานและข้อมูลเชิงลึกของแพลตฟอร์ม' },
-  { href: '/admin/settings', label: 'ตั้งค่า', icon: Settings, description: 'จัดการการตั้งค่าทั่วทั้งแพลตฟอร์ม' },
-];
-
-export default function AdminPage() {
+export default function AdminDashboardPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-8 text-center">
-      <h1 className="font-headline text-3xl font-bold md:text-4xl">แดชบอร์ดผู้ดูแลระบบ</h1>
-      <p className="mt-2 text-muted-foreground">เลือกรายการเพื่อจัดการส่วนต่างๆ ของแอปพลิเคชัน</p>
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {adminNavItems.map((item) => (
-          <Link href={item.href} key={item.href}>
-            <Card className="h-full text-left transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1">
-              <CardHeader>
-                <div className="flex items-start justify-between">
-                    <div>
-                        <CardTitle className="text-lg font-semibold">{item.label}</CardTitle>
-                        <CardDescription className="pt-1">{item.description}</CardDescription>
-                    </div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 ml-4">
-                     <item.icon className="h-5 w-5 text-primary" />
-                    </div>
-                </div>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
+    <div>
+      <h1 className="font-headline text-3xl font-bold">ภาพรวมระบบ</h1>
+      <p className="text-muted-foreground">สรุปข้อมูลโดยรวมของแพลตฟอร์ม</p>
+      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">รายได้ทั้งหมด</CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">฿4,783,116.15</div>
+            <p className="text-xs text-muted-foreground">
+              +15.3% จากเดือนที่แล้ว
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">คำสั่งซื้อทั้งหมด</CardTitle>
+            <ShoppingBag className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+12,234</div>
+            <p className="text-xs text-muted-foreground">
+              +12.1% จากเดือนที่แล้ว
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">ผู้ใช้ทั้งหมด</CardTitle>
+            <UsersIcon className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+573</div>
+            <p className="text-xs text-muted-foreground">
+              +201 ตั้งแต่สัปดาห์ที่แล้ว
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
